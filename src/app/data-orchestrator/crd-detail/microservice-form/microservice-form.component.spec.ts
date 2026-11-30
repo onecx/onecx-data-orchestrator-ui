@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { CheckboxModule } from 'primeng/checkbox'
-import { BehaviorSubject } from 'rxjs'
+import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
@@ -15,7 +15,8 @@ describe('MicroserviceFormComponent', () => {
   let component: MicroserviceFormComponent
   let fixture: ComponentFixture<MicroserviceFormComponent>
   const mockUserService = {
-    lang$: new BehaviorSubject<string>('de')
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of(['CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({

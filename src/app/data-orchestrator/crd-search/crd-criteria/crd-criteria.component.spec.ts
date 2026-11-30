@@ -26,7 +26,12 @@ describe('CrdCriteriaComponent', () => {
   let component: CrdCriteriaComponent
   let fixture: ComponentFixture<CrdCriteriaComponent>
 
-  const mockUserService = { lang$: new BehaviorSubject('de') }
+  const mockUserService = {
+    lang$: new BehaviorSubject('de'),
+    getPermissions: jasmine
+      .createSpy('getPermissions')
+      .and.returnValue(of(['CRD#SEARCH', 'CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
+  }
 
   const getKindMock = {
     kinds: [
@@ -191,8 +196,6 @@ describe('CrdCriteriaComponent', () => {
 
     // Verify the type$ observable falls back to empty array
     const data: SelectItem[] | undefined = await firstValueFrom(freshComponent.type$)
-    if (data) {
-      expect(data).toHaveSize(0)
-    }
+    expect(data).toEqual([])
   })
 })

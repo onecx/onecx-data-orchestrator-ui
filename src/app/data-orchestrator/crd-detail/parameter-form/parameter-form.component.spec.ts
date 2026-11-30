@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ReactiveFormsModule } from '@angular/forms'
-import { BehaviorSubject } from 'rxjs'
+import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
@@ -14,7 +14,10 @@ import { ParameterFormComponent } from './parameter-form.component'
 describe('ParameterFormComponent', () => {
   let component: ParameterFormComponent
   let fixture: ComponentFixture<ParameterFormComponent>
-  const mockUserService = { lang$: new BehaviorSubject<string>('de') }
+  const mockUserService = {
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of(['CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
+  }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],

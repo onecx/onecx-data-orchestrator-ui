@@ -259,7 +259,6 @@ export class CrdSearchComponent implements OnInit {
       catchError((err) => {
         this.msgService.error({ summaryKey: 'ACTIONS.SEARCH.SEARCH_FAILED' })
         this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.CRDS'
-        console.error('getCustomResourcesByCriteria', err)
         return of([])
       }),
       finalize(() => (this.loading = false))

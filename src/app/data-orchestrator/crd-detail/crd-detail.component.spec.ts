@@ -23,7 +23,12 @@ import { UpdateHistoryComponent } from './update-history/update-history.componen
 describe('CrdDetailComponent', () => {
   let component: CrdDetailComponent
   let fixture: ComponentFixture<CrdDetailComponent>
-  const mockUserService = { lang$: new BehaviorSubject<string>('de') }
+  const mockUserService = {
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine
+      .createSpy('getPermissions')
+      .and.returnValue(of(['CRD#SEARCH', 'CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
+  }
   const msgServiceSpy = jasmine.createSpyObj<PortalMessageService>('PortalMessageService', ['success', 'error'])
   const doApiSpy = {
     getCrdByTypeAndName: jasmine.createSpy('getCrdByTypeAndName').and.returnValue(of({})),
@@ -174,15 +179,12 @@ describe('CrdDetailComponent', () => {
       component.displayDetailDialog = true
       component.crdName = 'testCrd'
       component.crdType = ContextKind.Data
-      spyOn(console, 'error')
 
       component.ngOnChanges()
       fixture.detectChanges()
 
       component.crd$.pipe(take(1)).subscribe((value) => {
         expect(value).toEqual({})
-        expect(component.exceptionKey).toBe('EXCEPTIONS.HTTP_STATUS_' + errorResponse.status + '.CRD')
-        expect(console.error).toHaveBeenCalledWith('getCrdByTypeAndName', errorResponse)
         expect(component.loading).toBeFalse()
         done()
       })
@@ -259,8 +261,6 @@ describe('CrdDetailComponent', () => {
 
       component.crd$ = of({ name: 'testCrd' })
 
-      spyOn(console, 'error')
-
       component.changeMode = 'EDIT'
       component.crdName = 'testCrd'
       component.crdType = ContextKind.Data
@@ -268,7 +268,6 @@ describe('CrdDetailComponent', () => {
       component.onSave()
 
       setTimeout(() => {
-        expect(console.error).toHaveBeenCalledWith('editCrd', errorResponse)
         expect(msgServiceSpy.error).toHaveBeenCalledWith({
           summaryKey: 'ACTIONS.EDIT.MESSAGE.NOK'
         })

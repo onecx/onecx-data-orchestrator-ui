@@ -131,7 +131,7 @@ export class CrdCriteriaComponent implements OnChanges {
           })
         )
       }),
-      catchError(() => of(undefined))
+      catchError(() => of([]))
     )
   }
 }

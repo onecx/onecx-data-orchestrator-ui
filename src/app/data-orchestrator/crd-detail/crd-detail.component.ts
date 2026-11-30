@@ -160,7 +160,6 @@ export class CrdDetailComponent implements OnChanges {
           catchError((err) => {
             this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.CRD'
             this.loading = false
-            console.error('getCrdByTypeAndName', err)
             return of({})
           })
         )
@@ -224,9 +223,8 @@ export class CrdDetailComponent implements OnChanges {
           this.msgService.success({ summaryKey: 'ACTIONS.EDIT.MESSAGE.OK' })
           this.hideDialogAndChanged.emit(true)
         }),
-        catchError((err) => {
+        catchError(() => {
           this.msgService.error({ summaryKey: 'ACTIONS.EDIT.MESSAGE.NOK' })
-          console.error('editCrd', err)
           return of(undefined)
         }),
         finalize(() => {

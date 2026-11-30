@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ReactiveFormsModule } from '@angular/forms'
-import { BehaviorSubject } from 'rxjs'
+import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
@@ -14,7 +14,8 @@ describe('DatabaseFormComponent', () => {
   let component: DatabaseFormComponent
   let fixture: ComponentFixture<DatabaseFormComponent>
   const mockUserService = {
-    lang$: new BehaviorSubject<string>('de')
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of(['CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({

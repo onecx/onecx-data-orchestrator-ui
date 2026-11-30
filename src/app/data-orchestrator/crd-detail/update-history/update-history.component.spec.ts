@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { BehaviorSubject } from 'rxjs'
+import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
@@ -11,7 +11,10 @@ import { UpdateHistoryComponent } from './update-history.component'
 describe('UpdateHistoryComponent', () => {
   let component: UpdateHistoryComponent
   let fixture: ComponentFixture<UpdateHistoryComponent>
-  const mockUserService = { lang$: new BehaviorSubject<string>('de') }
+  const mockUserService = {
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of(['CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
+  }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],

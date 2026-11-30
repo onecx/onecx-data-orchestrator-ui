@@ -169,7 +169,6 @@ describe('CrdSearchComponent', () => {
   it('should display an error message if the search call fails', (done) => {
     const errorResponse = { status: 403, statusText: 'No permissions' }
     apiServiceSpy.getCustomResourcesByCriteria.and.returnValue(throwError(() => errorResponse))
-    spyOn(console, 'error')
 
     component.onSearch({ crdSearchCriteria: { type: [ContextKind.Data] } })
 
@@ -178,7 +177,6 @@ describe('CrdSearchComponent', () => {
         expect(data).toHaveSize(0)
         expect(component.exceptionKey).toEqual('EXCEPTIONS.HTTP_STATUS_' + errorResponse.status + '.CRDS')
         expect(msgServiceSpy.error).toHaveBeenCalledWith({ summaryKey: 'ACTIONS.SEARCH.SEARCH_FAILED' })
-        expect(console.error).toHaveBeenCalledWith('getCustomResourcesByCriteria', errorResponse)
         done()
       },
       error: (err) => done.fail(err)
