@@ -3,7 +3,6 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { FormControl, FormGroup } from '@angular/forms'
 import { provideRouter } from '@angular/router'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { SelectItem } from 'primeng/api'
 import { BehaviorSubject, firstValueFrom, of, throwError } from 'rxjs'
 
@@ -49,7 +48,7 @@ describe('CrdCriteriaComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [NoopAnimationsModule, CrdCriteriaComponent],
+      imports: [CrdCriteriaComponent],
       providers: [
         provideRouter([]),
         provideHttpClient(),

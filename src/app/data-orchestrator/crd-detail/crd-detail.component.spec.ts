@@ -2,7 +2,6 @@ import { QueryList } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { BehaviorSubject, of, Subject, take, throwError } from 'rxjs'
 
 import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
@@ -34,7 +33,7 @@ describe('CrdDetailComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [UpdateHistoryComponent, NoopAnimationsModule, CrdDetailComponent],
+      imports: [UpdateHistoryComponent, CrdDetailComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
