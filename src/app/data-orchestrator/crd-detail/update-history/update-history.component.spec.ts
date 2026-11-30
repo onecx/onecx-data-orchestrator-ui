@@ -1,11 +1,9 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
-import { HttpClient, provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core'
 import { BehaviorSubject } from 'rxjs'
 
-import { createTranslateLoader } from '@onecx/angular-utils'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
 
 import { UpdateHistoryComponent } from './update-history.component'
@@ -17,14 +15,15 @@ describe('UpdateHistoryComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [
-        UpdateHistoryComponent,
-        ReactiveFormsModule,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useFactory: createTranslateLoader, deps: [HttpClient] }
-        })
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: UserService, useValue: mockUserService }]
+      imports: [UpdateHistoryComponent, ReactiveFormsModule],
+      providers: [
+        provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
+        }),
+        { provide: UserService, useValue: mockUserService }
+      ]
     }).compileComponents()
   }))
 

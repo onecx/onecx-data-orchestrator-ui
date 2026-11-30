@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { HttpClient } from '@angular/common/http'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core'
-import { createTranslateLoader } from '@onecx/angular-utils'
-import { StatusTabComponent } from './status-tab.component'
+
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+
 import { StatusStatusEnum } from 'src/app/shared/generated'
+import { StatusTabComponent } from './status-tab.component'
 
 describe('StatusTabComponent', () => {
   let component: StatusTabComponent
@@ -14,13 +14,15 @@ describe('StatusTabComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [
-        StatusTabComponent,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useFactory: createTranslateLoader, deps: [HttpClient] }
+      imports: [StatusTabComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
         })
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting()]
+      ]
     }).compileComponents()
   }))
 
@@ -35,8 +37,8 @@ describe('StatusTabComponent', () => {
   })
 
   describe('getSeverity', () => {
-    it('should return warning when status is undefined', () => {
-      expect(component.getSeverity(undefined)).toBe('warning')
+    it('should return warn when status is undefined', () => {
+      expect(component.getSeverity(undefined)).toBe('warn')
     })
 
     it('should return success for CREATED status', () => {
@@ -51,8 +53,8 @@ describe('StatusTabComponent', () => {
       expect(component.getSeverity(StatusStatusEnum.Error)).toBe('danger')
     })
 
-    it('should return warning for UNDEFINED status', () => {
-      expect(component.getSeverity(StatusStatusEnum.Undefined)).toBe('warning')
+    it('should return warn for UNDEFINED status', () => {
+      expect(component.getSeverity(StatusStatusEnum.Undefined)).toBe('warn')
     })
   })
 })

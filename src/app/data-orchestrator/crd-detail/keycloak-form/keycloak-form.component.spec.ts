@@ -1,12 +1,11 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { HttpClient, provideHttpClient } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ReactiveFormsModule } from '@angular/forms'
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core'
 import { BehaviorSubject } from 'rxjs'
 import { CheckboxModule } from 'primeng/checkbox'
 
-import { createTranslateLoader } from '@onecx/angular-utils'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
 
 import { CustomResourceKeycloakClient, StatusStatusEnum } from 'src/app/shared/generated'
@@ -21,15 +20,16 @@ describe('KeycloakFormComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [],
-      imports: [
-        KeycloakFormComponent,
-        ReactiveFormsModule,
-        CheckboxModule,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useFactory: createTranslateLoader, deps: [HttpClient] }
-        })
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: UserService, useValue: mockUserService }]
+      imports: [KeycloakFormComponent, ReactiveFormsModule, CheckboxModule],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
+        }),
+        { provide: UserService, useValue: mockUserService }
+      ]
     }).compileComponents()
   }))
 
