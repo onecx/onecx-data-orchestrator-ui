@@ -17,19 +17,13 @@
   >
     @if (crd$ | async; as crd) {
       @if (loading) {
-        <p-message
-          id="do_crd_detail_message_loading"
-          styleClass="m-1 w-fit"
-          severity="info"
-          [text]="'ACTIONS.LOADING' | translate"
-        ></p-message>
+        <p-message id="do_crd_detail_message_loading" class="m-1 w-fit" severity="info">{{
+          'ACTIONS.LOADING' | translate
+        }}</p-message>
       } @else if (exceptionKey) {
-        <p-message
-          id="do_crd_search_message_error"
-          styleClass="m-1 w-fit"
-          severity="error"
-          [text]="exceptionKey! | translate"
-        ></p-message>
+        <p-message id="do_crd_search_message_error" class="m-1 w-fit" severity="error">{{
+          exceptionKey! | translate
+        }}</p-message>
       } @else if (crdType) {
         @let type = crdType.toString();
         <!-- display crd type on dialog header -->
@@ -138,7 +132,7 @@
       }
     }
 
-    <ng-template pTemplate="footer">
+    <ng-template #footer>
       <div class="flex flex-wrap justify-content-end gap-2 mb-1">
         @if (changeMode === 'VIEW') {
           <p-button

@@ -130,11 +130,9 @@
 
     <p-tabpanel value="3">
       @if (parameters.length === 0) {
-        <p-message
-          id="do_crd_detail_parameter_message_not_exist"
-          severity="info"
-          [text]="'CRD.PARAMETER.PARAMETERS.NOT_EXIST' | translate"
-        ></p-message>
+        <p-message id="do_crd_detail_parameter_message_not_exist" severity="info">{{
+          'CRD.PARAMETER.PARAMETERS.NOT_EXIST' | translate
+        }}</p-message>
       } @else {
         <div class="flex flex-column gap-3">
           @for (param of parameters; track param) {
