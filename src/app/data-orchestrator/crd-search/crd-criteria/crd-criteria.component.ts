@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
   Output,
@@ -64,12 +65,11 @@ export class CrdCriteriaComponent implements OnChanges {
   public type$: Observable<SelectItem[] | undefined> = of(undefined)
   public statusOptions$: Observable<SelectItem[]> = of([])
   public priorityType$: Observable<SelectItem[]> = of([])
+  public readonly translate = inject(TranslateService)
+  private readonly user = inject(UserService)
+  private readonly dataOrchestratorApi = inject(DataAPIService)
 
-  constructor(
-    private readonly user: UserService,
-    public readonly translate: TranslateService,
-    private readonly dataOrchestratorApi: DataAPIService
-  ) {
+  constructor() {
     this.dateFormatForRange = this.user.lang$.getValue() === 'de' ? 'dd.mm.yy' : 'm/d/yy'
     this.crdCriteria = new FormGroup<CrdCriteriaForm>({
       name: new FormControl<string | null>({ value: null, disabled: true }),

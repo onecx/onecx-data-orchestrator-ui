@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
   Output,
@@ -124,11 +125,11 @@ export class CrdDetailComponent implements OnChanges {
   public crd$!: Observable<any>
   public updateHistory: Update[] = []
 
-  constructor(
-    private readonly user: UserService,
-    private readonly dataOrchestratorApi: DataAPIService,
-    private readonly msgService: PortalMessageService
-  ) {
+  private readonly user = inject(UserService)
+  private readonly dataOrchestratorApi = inject(DataAPIService)
+  private readonly msgService = inject(PortalMessageService)
+
+  constructor() {
     this.datetimeFormat = this.user.lang$.getValue() === 'de' ? 'dd.MM.yyyy HH:mm:ss' : 'M/d/yyyy, hh:mm:ss a'
   }
 
