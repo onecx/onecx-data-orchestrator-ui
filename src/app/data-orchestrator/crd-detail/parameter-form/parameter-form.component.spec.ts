@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { ReactiveFormsModule } from '@angular/forms'
 import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
@@ -20,8 +19,7 @@ describe('ParameterFormComponent', () => {
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [ParameterFormComponent, ReactiveFormsModule],
+      imports: [ParameterFormComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

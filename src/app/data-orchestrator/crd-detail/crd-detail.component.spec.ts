@@ -37,7 +37,6 @@ describe('CrdDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
       imports: [UpdateHistoryComponent, CrdDetailComponent],
       providers: [
         provideHttpClient(),

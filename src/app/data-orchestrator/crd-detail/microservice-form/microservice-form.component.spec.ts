@@ -1,8 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
-import { CheckboxModule } from 'primeng/checkbox'
 import { BehaviorSubject, of } from 'rxjs'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
@@ -20,8 +18,7 @@ describe('MicroserviceFormComponent', () => {
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [MicroserviceFormComponent, ReactiveFormsModule, CheckboxModule],
+      imports: [MicroserviceFormComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

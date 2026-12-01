@@ -13,7 +13,6 @@ describe('DataFormComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
       imports: [DataFormComponent],
       providers: [
         provideHttpClient(),

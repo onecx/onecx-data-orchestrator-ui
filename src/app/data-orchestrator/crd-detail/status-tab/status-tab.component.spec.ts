@@ -13,7 +13,6 @@ describe('StatusTabComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
       imports: [StatusTabComponent],
       providers: [
         provideHttpClient(),

@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { BehaviorSubject, of } from 'rxjs'
 
@@ -17,8 +16,7 @@ describe('UpdateHistoryComponent', () => {
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [UpdateHistoryComponent, ReactiveFormsModule],
+      imports: [UpdateHistoryComponent],
       providers: [
         provideHttpClientTesting(),
         provideTranslateTestingService({

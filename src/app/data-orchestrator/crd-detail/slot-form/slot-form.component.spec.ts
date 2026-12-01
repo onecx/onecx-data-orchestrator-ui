@@ -1,9 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 import { BehaviorSubject, of } from 'rxjs'
-import { CheckboxModule } from 'primeng/checkbox'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
@@ -20,8 +18,7 @@ describe('SlotFormComponent', () => {
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [SlotFormComponent, ReactiveFormsModule, CheckboxModule],
+      imports: [SlotFormComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
 
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
@@ -14,8 +13,7 @@ describe('ProductFormComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [ProductFormComponent, ReactiveFormsModule],
+      imports: [ProductFormComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

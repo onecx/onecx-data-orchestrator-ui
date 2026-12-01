@@ -58,7 +58,6 @@ describe('CrdSearchComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
       imports: [CrdSearchComponent],
       providers: [
         provideRouter([]),

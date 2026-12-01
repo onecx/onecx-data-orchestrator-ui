@@ -52,7 +52,6 @@ describe('CrdCriteriaComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
       imports: [CrdCriteriaComponent],
       providers: [
         provideRouter([]),
