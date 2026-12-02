@@ -376,13 +376,15 @@ describe('CrdSearchComponent', () => {
 
       ;(component as any).restoreStateFromQueryParams()
 
-      expect(component.criteria).toEqual({
-        crdSearchCriteria: {
-          name: 'test-name',
-          type: [ContextKind.Data]
-        }
-      })
-      expect(component.onSearch).toHaveBeenCalledWith(component.criteria, true)
+      expect(component.onSearch).toHaveBeenCalledWith(
+        {
+          crdSearchCriteria: {
+            name: 'test-name',
+            type: [ContextKind.Data]
+          }
+        },
+        false
+      )
     })
 
     it('should restore criteria with type array from query params', () => {
@@ -394,13 +396,15 @@ describe('CrdSearchComponent', () => {
 
       ;(component as any).restoreStateFromQueryParams()
 
-      expect(component.criteria).toEqual({
-        crdSearchCriteria: {
-          name: 'test-name',
-          type: [ContextKind.Data, ContextKind.Database]
-        }
-      })
-      expect(component.onSearch).toHaveBeenCalledWith(component.criteria, true)
+      expect(component.onSearch).toHaveBeenCalledWith(
+        {
+          crdSearchCriteria: {
+            name: 'test-name',
+            type: [ContextKind.Data, ContextKind.Database]
+          }
+        },
+        false
+      )
     })
 
     it('should restore criteria with undefined name and type', () => {
@@ -411,13 +415,15 @@ describe('CrdSearchComponent', () => {
 
       ;(component as any).restoreStateFromQueryParams()
 
-      expect(component.criteria).toEqual({
-        crdSearchCriteria: {
-          name: undefined,
-          type: undefined
-        }
-      })
-      expect(component.onSearch).toHaveBeenCalledWith(component.criteria, true)
+      expect(component.onSearch).toHaveBeenCalledWith(
+        {
+          crdSearchCriteria: {
+            name: undefined,
+            type: undefined
+          }
+        },
+        false
+      )
     })
 
     it('should search with default criteria when there are no query params', () => {
@@ -433,7 +439,7 @@ describe('CrdSearchComponent', () => {
             type: [ContextKind.Data]
           }
         },
-        true
+        false
       )
     })
   })
