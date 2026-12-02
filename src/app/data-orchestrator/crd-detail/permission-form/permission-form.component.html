@@ -111,11 +111,9 @@
 
     <p-tabpanel value="3">
       @if (permissions.length === 0) {
-        <p-message
-          id="do_crd_detail_permission_message_not_exist"
-          severity="info"
-          [text]="'CRD.PERMISSION.PERMISSIONS.NOT_EXIST' | translate"
-        ></p-message>
+        <p-message id="do_crd_detail_permission_message_not_exist" severity="info">{{
+          'CRD.PERMISSION.PERMISSIONS.NOT_EXIST' | translate
+        }}</p-message>
       } @else {
         <table style="border-spacing: 0px; width: 100%">
           <thead>

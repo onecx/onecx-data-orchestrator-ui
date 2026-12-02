@@ -56,6 +56,12 @@ type allCriteriaLists = { products: SelectItem[]; workspaces: SelectItem[] }
 })
 export class CrdSearchComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef)
+  private readonly translate = inject(TranslateService)
+  private readonly user = inject(UserService)
+  private readonly dataOrchestratorApi = inject(DataAPIService)
+  private readonly msgService = inject(PortalMessageService)
+  private readonly router = inject(Router)
+  private readonly route = inject(ActivatedRoute)
 
   // dialog
   public loading = false
@@ -134,14 +140,7 @@ export class CrdSearchComponent implements OnInit {
     }
   ]
 
-  constructor(
-    private readonly user: UserService,
-    private readonly dataOrchestratorApi: DataAPIService,
-    private readonly msgService: PortalMessageService,
-    private readonly translate: TranslateService,
-    private readonly router: Router,
-    private readonly route: ActivatedRoute
-  ) {
+  constructor() {
     this.dateFormat = this.user.lang$.getValue() === 'de' ? 'dd.MM.yyyy HH:mm:ss' : 'M/d/yy, h:mm:ss a'
   }
 
@@ -260,7 +259,6 @@ export class CrdSearchComponent implements OnInit {
       catchError((err) => {
         this.msgService.error({ summaryKey: 'ACTIONS.SEARCH.SEARCH_FAILED' })
         this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.CRDS'
-        console.error('getCustomResourcesByCriteria', err)
         return of([])
       }),
       finalize(() => (this.loading = false))

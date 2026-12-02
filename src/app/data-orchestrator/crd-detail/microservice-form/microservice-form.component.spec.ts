@@ -1,12 +1,9 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
-import { HttpClient, provideHttpClient } from '@angular/common/http'
+import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { ReactiveFormsModule } from '@angular/forms'
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core'
-import { CheckboxModule } from 'primeng/checkbox'
-import { BehaviorSubject } from 'rxjs'
+import { BehaviorSubject, of } from 'rxjs'
 
-import { createTranslateLoader } from '@onecx/angular-utils'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
 
 import { CustomResourceMicroservice, StatusStatusEnum } from 'src/app/shared/generated'
@@ -16,20 +13,21 @@ describe('MicroserviceFormComponent', () => {
   let component: MicroserviceFormComponent
   let fixture: ComponentFixture<MicroserviceFormComponent>
   const mockUserService = {
-    lang$: new BehaviorSubject<string>('de')
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of(['CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
   }
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        MicroserviceFormComponent,
-        ReactiveFormsModule,
-        CheckboxModule,
-        TranslateModule.forRoot({
-          loader: { provide: TranslateLoader, useFactory: createTranslateLoader, deps: [HttpClient] }
-        })
-      ],
-      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: UserService, useValue: mockUserService }]
+      imports: [MicroserviceFormComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
+        }),
+        { provide: UserService, useValue: mockUserService }
+      ]
     }).compileComponents()
   }))
 

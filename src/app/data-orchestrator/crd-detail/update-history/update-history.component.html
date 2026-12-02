@@ -3,8 +3,7 @@
     <div class="relative p-3 pb-2 border-1 border-200 border-round">
       <p-badge
         severity="warn"
-        class="z-1 text-badge-right"
-        styleClass="text-base font-normal"
+        class="z-1 text-badge-right text-base font-normal"
         [value]="update.operation + ':  ' + (update.date | date: dateFormat)"
       />
       @for (key of objectKeys(update.fields); track key) {

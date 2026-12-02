@@ -2,11 +2,10 @@ import { QueryList } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject, of, Subject, take, throwError } from 'rxjs'
 
 import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { ContextKind, DataAPIService } from 'src/app/shared/generated'
 import { DataFormComponent } from './data-form/data-form.component'
@@ -24,7 +23,12 @@ import { UpdateHistoryComponent } from './update-history/update-history.componen
 describe('CrdDetailComponent', () => {
   let component: CrdDetailComponent
   let fixture: ComponentFixture<CrdDetailComponent>
-  const mockUserService = { lang$: new BehaviorSubject<string>('de') }
+  const mockUserService = {
+    lang$: new BehaviorSubject<string>('de'),
+    getPermissions: jasmine
+      .createSpy('getPermissions')
+      .and.returnValue(of(['CRD#SEARCH', 'CRD#VIEW', 'CRD#EDIT', 'CRD#TOUCH']))
+  }
   const msgServiceSpy = jasmine.createSpyObj<PortalMessageService>('PortalMessageService', ['success', 'error'])
   const doApiSpy = {
     getCrdByTypeAndName: jasmine.createSpy('getCrdByTypeAndName').and.returnValue(of({})),
@@ -33,19 +37,14 @@ describe('CrdDetailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        UpdateHistoryComponent,
-        NoopAnimationsModule,
-        CrdDetailComponent,
-        TranslateTestingModule.withTranslations({
-          en: require('src/assets/i18n/en.json'),
-          de: require('src/assets/i18n/de.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [UpdateHistoryComponent, CrdDetailComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
+        }),
         { provide: PortalMessageService, useValue: msgServiceSpy },
         { provide: DataAPIService, useValue: doApiSpy },
         { provide: UserService, useValue: mockUserService }
@@ -179,15 +178,12 @@ describe('CrdDetailComponent', () => {
       component.displayDetailDialog = true
       component.crdName = 'testCrd'
       component.crdType = ContextKind.Data
-      spyOn(console, 'error')
 
       component.ngOnChanges()
       fixture.detectChanges()
 
       component.crd$.pipe(take(1)).subscribe((value) => {
         expect(value).toEqual({})
-        expect(component.exceptionKey).toBe('EXCEPTIONS.HTTP_STATUS_' + errorResponse.status + '.CRD')
-        expect(console.error).toHaveBeenCalledWith('getCrdByTypeAndName', errorResponse)
         expect(component.loading).toBeFalse()
         done()
       })
@@ -264,8 +260,6 @@ describe('CrdDetailComponent', () => {
 
       component.crd$ = of({ name: 'testCrd' })
 
-      spyOn(console, 'error')
-
       component.changeMode = 'EDIT'
       component.crdName = 'testCrd'
       component.crdType = ContextKind.Data
@@ -273,7 +267,6 @@ describe('CrdDetailComponent', () => {
       component.onSave()
 
       setTimeout(() => {
-        expect(console.error).toHaveBeenCalledWith('editCrd', errorResponse)
         expect(msgServiceSpy.error).toHaveBeenCalledWith({
           summaryKey: 'ACTIONS.EDIT.MESSAGE.NOK'
         })

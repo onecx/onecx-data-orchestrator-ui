@@ -3,11 +3,11 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { NavigationExtras, provideRouter, Router } from '@angular/router'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { BehaviorSubject, of, throwError } from 'rxjs'
 
-import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 import { RowListGridData } from '@onecx/angular-accelerator'
+import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { providePermissionService } from '@onecx/angular-utils'
 
 import { ContextKind, DataAPIService, GenericCrdStatusEnum } from 'src/app/shared/generated'
@@ -58,20 +58,17 @@ describe('CrdSearchComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        CrdSearchComponent,
-        TranslateTestingModule.withTranslations({
-          en: require('src/assets/i18n/en.json'),
-          de: require('src/assets/i18n/de.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [CrdSearchComponent],
       providers: [
         provideRouter([]),
         provideHttpClient(),
         provideNoopAnimations(),
         provideHttpClientTesting(),
         providePermissionService(),
+        provideTranslateTestingService({
+          de: require('/src/assets/i18n/de.json'),
+          en: require('/src/assets/i18n/en.json')
+        }),
         { provide: PortalMessageService, useValue: msgServiceSpy },
         { provide: DataAPIService, useValue: apiServiceSpy },
         { provide: UserService, useValue: mockUserService }
@@ -171,7 +168,6 @@ describe('CrdSearchComponent', () => {
   it('should display an error message if the search call fails', (done) => {
     const errorResponse = { status: 403, statusText: 'No permissions' }
     apiServiceSpy.getCustomResourcesByCriteria.and.returnValue(throwError(() => errorResponse))
-    spyOn(console, 'error')
 
     component.onSearch({ crdSearchCriteria: { type: [ContextKind.Data] } })
 
@@ -180,7 +176,6 @@ describe('CrdSearchComponent', () => {
         expect(data).toHaveSize(0)
         expect(component.exceptionKey).toEqual('EXCEPTIONS.HTTP_STATUS_' + errorResponse.status + '.CRDS')
         expect(msgServiceSpy.error).toHaveBeenCalledWith({ summaryKey: 'ACTIONS.SEARCH.SEARCH_FAILED' })
-        expect(console.error).toHaveBeenCalledWith('getCustomResourcesByCriteria', errorResponse)
         done()
       },
       error: (err) => done.fail(err)

@@ -4,7 +4,7 @@ import { TagModule } from 'primeng/tag'
 
 import { Status, StatusStatusEnum } from 'src/app/shared/generated'
 
-type Severity = 'success' | 'warning' | 'danger'
+type Severity = 'success' | 'warn' | 'danger'
 
 @Component({
   selector: 'app-status-tab',
@@ -17,7 +17,7 @@ export class StatusTabComponent {
   @Input() public status: Status | undefined
 
   public getSeverity(status: StatusStatusEnum | undefined): Severity {
-    if (!status) return 'warning'
+    if (!status) return 'warn'
     switch (status) {
       case StatusStatusEnum.Created:
       case StatusStatusEnum.Updated:
@@ -25,7 +25,7 @@ export class StatusTabComponent {
       case StatusStatusEnum.Error:
         return 'danger'
       case StatusStatusEnum.Undefined:
-        return 'warning'
+        return 'warn'
     }
   }
 }

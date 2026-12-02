@@ -1,7 +1,7 @@
 <p-tag
   [value]="'ENUMS.CRD_STATUS.' + status?.status | translate"
   [rounded]="true"
-  styleClass="mr-3 px-3 floated text-base"
+  class="mr-3 px-3 floated text-base"
   [severity]="getSeverity(status?.status)"
 ></p-tag>
 <div class="break-words">{{ status?.message }}</div>

@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  inject,
   Input,
   OnChanges,
   Output,
@@ -124,11 +125,11 @@ export class CrdDetailComponent implements OnChanges {
   public crd$!: Observable<any>
   public updateHistory: Update[] = []
 
-  constructor(
-    private readonly user: UserService,
-    private readonly dataOrchestratorApi: DataAPIService,
-    private readonly msgService: PortalMessageService
-  ) {
+  private readonly user = inject(UserService)
+  private readonly dataOrchestratorApi = inject(DataAPIService)
+  private readonly msgService = inject(PortalMessageService)
+
+  constructor() {
     this.datetimeFormat = this.user.lang$.getValue() === 'de' ? 'dd.MM.yyyy HH:mm:ss' : 'M/d/yyyy, hh:mm:ss a'
   }
 
@@ -159,7 +160,6 @@ export class CrdDetailComponent implements OnChanges {
           catchError((err) => {
             this.exceptionKey = 'EXCEPTIONS.HTTP_STATUS_' + Utils.mapping_error_status(err.status) + '.CRD'
             this.loading = false
-            console.error('getCrdByTypeAndName', err)
             return of({})
           })
         )
@@ -223,9 +223,8 @@ export class CrdDetailComponent implements OnChanges {
           this.msgService.success({ summaryKey: 'ACTIONS.EDIT.MESSAGE.OK' })
           this.hideDialogAndChanged.emit(true)
         }),
-        catchError((err) => {
+        catchError(() => {
           this.msgService.error({ summaryKey: 'ACTIONS.EDIT.MESSAGE.NOK' })
-          console.error('editCrd', err)
           return of(undefined)
         }),
         finalize(() => {
