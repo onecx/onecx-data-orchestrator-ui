@@ -41,7 +41,7 @@
             ></span>
           </ng-template>
           <ng-template pTemplate="statusIdTableFilterCell" let-rowObject="rowObject">
-            <ng-container>
+            <div class="ml-2 flex flex-row flex-nowrap align-items-center gap-3">
               <span
                 class="pi pi-circle-on"
                 [class.text-red-600]="rowObject.status === 'ERROR'"
@@ -53,8 +53,8 @@
                 tooltipEvent="hover"
               >
               </span>
-              <p>&nbsp; {{ 'ENUMS.CRD_STATUS.' + rowObject.status | translate }}</p>
-            </ng-container>
+              <span>{{ 'ENUMS.CRD_STATUS.' + rowObject.status | translate }}</span>
+            </div>
           </ng-template>
         </ocx-interactive-data-view>
       }

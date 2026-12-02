@@ -327,7 +327,7 @@ export class CrdSearchComponent implements OnInit {
             type: [ContextKind.Data]
           }
         } as GetCustomResourcesByCriteriaRequestParams,
-        true
+        false
       )
       return
     }
@@ -338,7 +338,6 @@ export class CrdSearchComponent implements OnInit {
         type: Utils.asArray(queryParams['type']) as ContextKind[] | undefined
       }
     }
-    this.criteria = criteria
-    this.onSearch(criteria, true)
+    this.onSearch(criteria, false)
   }
 }
